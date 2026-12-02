@@ -3,8 +3,9 @@
 #include <limits.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stddef.h>
 
-unsigned long ft_strlen(const char *str);
+size_t ft_strlcpy(char *dst, const char *src, size_t size);
 
 void	print_test_case(int i, int success)
 {
@@ -51,7 +52,7 @@ void	test_strlcpy(void)
 	// char *src2 = NULL;
 	// int a = ft_strlcpy(tests1[testcases-2], src, 6);
 	// printf("len=%d, des=%s, i=%d,\n", a, tests1[testcases-2], testcases-2);j
-	char src3[] = "";
+	// char src3[] = "";
 	int a1 = ft_strlcpy(tests1[testcases-1], src, 6);
 	int a2 = strlcpy(tests2[testcases-1], src, 6);
 	if (a1 == a2 && strcmp(tests1[testcases-1], tests2[testcases-1]) == 0)
@@ -73,6 +74,6 @@ void	test_strlcpy(void)
 
 int main()
 {
-    test_memset();
+    test_strlcpy();
     return 0;
 }
