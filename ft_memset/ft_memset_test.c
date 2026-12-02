@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-unsigned long ft_strlen(const char *str);
+void ft_memset(void *arr, int replace_with, unsigned int num_of_chars);
 
 void	print_test_case(int i, int success)
 {
