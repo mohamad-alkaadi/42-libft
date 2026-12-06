@@ -24,13 +24,10 @@ int ft_atoi(const char *nptr)
                 sign = -1;
             i++;
             continue;
-        }
-        if (!(nptr[i]>= '0' && nptr[i] <= '9'))
-            break;
-        if (nptr[i]>= '0' && nptr[i] <= '9')
+        } else if (nptr[i]>= '0' && nptr[i] <= '9')
             result = result * 10 + (nptr[i] - '0');
-        if (!(nptr[i + 1]>= '0' && nptr[i + 1] <= '9'))
-           break;
+        else
+            break;
         i++; 
     }
     return (result * sign);
