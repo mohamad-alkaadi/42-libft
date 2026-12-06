@@ -15,9 +15,7 @@ int ft_atoi(const char *nptr)
         i++;
     while (nptr[i] != '\0')
     {
-        if (sign_used != 0 && !(nptr[i] >= '0' && nptr[i] <= '9'))
-            return result;
-        if (nptr[i] == '+' || nptr[i] == '-')
+        if ((nptr[i] == '+' || nptr[i] == '-') && sign_used == 0)
         {
             sign_used = 1;
             if (nptr[i] == '-')
