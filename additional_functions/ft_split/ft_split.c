@@ -6,13 +6,27 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:43:51 by anton             #+#    #+#             */
-/*   Updated: 2026/12/12 11:14:59 by anton            ###   ########.fr       */
+/*   Updated: 2026/12/12 12:10:25 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 
 void	*ft_calloc(size_t nitems, size_t size);
+
+static void	*free_strings(char **strings, int allocated)
+{
+	int	i;
+
+	i = 0;
+	while (i < allocated)
+	{
+		free(strings[i]);
+		i++;
+	}
+	free(strings);
+	return (NULL);
+}
 
 char	**create_strings_array(const char *s, char c)
 {
@@ -28,7 +42,7 @@ char	**create_strings_array(const char *s, char c)
 			word_count++;
 		i++;
 	}
-	strings = calloc(word_count + 1, sizeof(char *));
+	strings = ft_calloc(word_count + 1, sizeof(char *));
 	if (!strings)
 		return (NULL);
 	return (strings);
@@ -67,17 +81,21 @@ char	**ft_split(const char *s, char c)
 	int		z;
 	char	**strings;
 
-	if (!s || !c)
+	if (!s)
 		return (NULL);
 	j = 0;
 	z = 0;
 	i = 0;
 	strings = create_strings_array(s, c);
+	if (!strings)
+		return (NULL);
 	while (s[i] != '\0')
 	{
 		if (s[i] != c && (i == 0 || s[i - 1] == c))
 		{
 			create_substrings(s, c, strings, (int []){i, j});
+			if (!strings[j])
+				return (free_strings(strings, j));
 			fill_substrings(s, c, strings, (int *[]){&i, &j, &z});
 		}
 		else
