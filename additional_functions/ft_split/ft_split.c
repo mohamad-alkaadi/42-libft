@@ -6,7 +6,7 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:43:51 by anton             #+#    #+#             */
-/*   Updated: 2026/12/12 12:10:25 by anton            ###   ########.fr       */
+/*   Updated: 2026/12/12 12:20:28 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,31 +76,29 @@ void	fill_substrings(const char *s, char c, char **strings, int **count_arr)
 
 char	**ft_split(const char *s, char c)
 {
-	int		i;
-	int		j;
-	int		z;
+	int		counters[3];
 	char	**strings;
 
 	if (!s)
 		return (NULL);
-	j = 0;
-	z = 0;
-	i = 0;
+	counters[0] = 0;
+	counters[1] = 0;
+	counters[2] = 0;
 	strings = create_strings_array(s, c);
 	if (!strings)
 		return (NULL);
-	while (s[i] != '\0')
+	while (s[counters[0]] != '\0')
 	{
-		if (s[i] != c && (i == 0 || s[i - 1] == c))
+		if (s[counters[0]] != c && (counters[0] == 0 || s[counters[0] - 1] == c))
 		{
-			create_substrings(s, c, strings, (int []){i, j});
-			if (!strings[j])
-				return (free_strings(strings, j));
-			fill_substrings(s, c, strings, (int *[]){&i, &j, &z});
+			create_substrings(s, c, strings, (int []){counters[0], counters[1]});
+			if (!strings[counters[1]])
+				return (free_strings(strings, counters[1]));
+			fill_substrings(s, c, strings, (int *[]){&counters[0], &counters[1], &counters[2]});
 		}
 		else
-			i++;
+			counters[0]++;
 	}
-	strings[j] = NULL;
+	strings[counters[1]] = NULL;
 	return (strings);
 }
