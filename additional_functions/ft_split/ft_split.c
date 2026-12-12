@@ -6,7 +6,7 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:43:51 by anton             #+#    #+#             */
-/*   Updated: 2026/12/12 12:20:28 by anton            ###   ########.fr       */
+/*   Updated: 2026/12/12 12:25:23 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ void	create_substrings(const char *s, char c, char **strings, int *count_arr)
 	strings[count_arr[1]] = (char *)malloc(digit_count * sizeof(char) + 1);
 }
 
-void	fill_substrings(const char *s, char c, char **strings, int **count_arr)
+void	f_sub(const char *s, char c, char **strings, int **count_arr)
 {
 	while (s[*count_arr[0]] != c && s[*count_arr[0]] != '\0')
 	{
@@ -76,29 +76,29 @@ void	fill_substrings(const char *s, char c, char **strings, int **count_arr)
 
 char	**ft_split(const char *s, char c)
 {
-	int		counters[3];
+	int		counts[3];
 	char	**strings;
 
 	if (!s)
 		return (NULL);
-	counters[0] = 0;
-	counters[1] = 0;
-	counters[2] = 0;
+	counts[0] = 0;
+	counts[1] = 0;
+	counts[2] = 0;
 	strings = create_strings_array(s, c);
 	if (!strings)
 		return (NULL);
-	while (s[counters[0]] != '\0')
+	while (s[counts[0]] != '\0')
 	{
-		if (s[counters[0]] != c && (counters[0] == 0 || s[counters[0] - 1] == c))
+		if (s[counts[0]] != c && (counts[0] == 0 || s[counts[0] - 1] == c))
 		{
-			create_substrings(s, c, strings, (int []){counters[0], counters[1]});
-			if (!strings[counters[1]])
-				return (free_strings(strings, counters[1]));
-			fill_substrings(s, c, strings, (int *[]){&counters[0], &counters[1], &counters[2]});
+			create_substrings(s, c, strings, (int []){counts[0], counts[1]});
+			if (!strings[counts[1]])
+				return (free_strings(strings, counts[1]));
+			f_sub(s, c, strings, (int *[]){&counts[0], &counts[1], &counts[2]});
 		}
 		else
-			counters[0]++;
+			counts[0]++;
 	}
-	strings[counters[1]] = NULL;
+	strings[counts[1]] = NULL;
 	return (strings);
 }
