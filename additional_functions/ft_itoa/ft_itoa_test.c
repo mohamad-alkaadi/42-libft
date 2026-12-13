@@ -2,7 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-char *ft_itoa(int n);
+#include <stdio.h>
+
+char	*ft_itoa(int n);
 
 void	print_test_case(int i, int success)
 {
