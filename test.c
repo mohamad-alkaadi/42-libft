@@ -6,7 +6,7 @@
 /*   By: shur <shur@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 16:07:39 by shur              #+#    #+#             */
-/*   Updated: 2026/11/29 21:52:49 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/13 22:49:58 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -234,16 +234,16 @@ void	test_isdigit(void)
 		if (a == b)
 		{
 			print_test_case(i,1);
-		}	
+		}
 		else if (a && b)
 		{
 			print_test_case(i, 1);
-		}	
+		}
 		else
 		{
 			print_test_case(i, 0);
 			printf("input=%c, res=%d, builtin-res=%d", tests[i], a, b);
-		}	
+		}
 	}
 	for (int i = 0, x = 5; i < 2; i++, x++)
 	{
@@ -252,7 +252,7 @@ void	test_isdigit(void)
 		if (a == b)
 		{
 			print_test_case(x,1);
-		}	
+		}
 		else if (a && b)
 		{
 			print_test_case(x, 1);
@@ -260,8 +260,8 @@ void	test_isdigit(void)
 		else
 		{
 			print_test_case(x, 0);
-			printf("input=%c, res=%d, builtin-res=%d", tests[i], a, b); 
-		}	
+			printf("input=%c, res=%d, builtin-res=%d", tests[i], a, b);
+		}
 	}
 	printf("\n");
 }
@@ -718,7 +718,7 @@ void	test_strnstr(void)
 	printf("Testing strnstr:\n");
 	const char *big[] = {"abcdefghijklmnopqrstuvwxyz", ""};
 	const char *little[] = {"stuv", ""};
-	
+
 	for (int i = 0; i < 2; i++)
 	{
 		for (int j = 0; j < 2; j++)
@@ -914,7 +914,7 @@ void	test_strdup(void)
 			{
 				print_test_case(i, 1);
 			}
-			else 
+			else
 			{
 				print_test_case(i, 0);
 			}
