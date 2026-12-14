@@ -4,7 +4,7 @@
 #include "libft.h"
 
 void	ft_lstadd_front(t_list **lst, t_list *new);
-void ft_lstdelone(t_list *lst, void (*del)(void *));
+void 	ft_lstdelone(t_list *lst, void (*del)(void *));
 t_list	*ft_lstnew(void *content);
 
 void	print_test_case(int i, int success)
