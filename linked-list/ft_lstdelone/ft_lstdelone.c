@@ -6,13 +6,15 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:05:32 by anton             #+#    #+#             */
-/*   Updated: 2026/12/15 00:07:43 by anton            ###   ########.fr       */
+/*   Updated: 2026/12/15 01:23:14 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <libft.h>
+#include "libft.h"
+#include <stdlib.h>
 
 void	ft_lstdelone(t_list *lst, void (*del)(void*))
 {
-
+	del(lst->content);
+	free(lst);
 }
