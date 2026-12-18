@@ -11,16 +11,13 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdlib.h>
 
 unsigned int	ft_lstsize(t_list *lst)
 {
 	unsigned int	i;
 
 	i = 0;
-	if (lst != NULL)
-		i++;
-	while (lst->next != NULL)
+	while (lst)
 	{
 		lst = lst->next;
 		i++;
