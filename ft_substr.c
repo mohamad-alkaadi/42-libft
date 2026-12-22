@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-char	*create_substring(size_t s_start, size_t i, size_t len)
+static char	*create_substring(size_t s_start, size_t i, size_t len)
 {
 	char	*str;
 

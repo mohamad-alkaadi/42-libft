@@ -1,42 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strjoin.c                                       :+:      :+:    :+:   */
+/*   ft_lstsize.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: malkaadi <malkaadi@student.42berlin.d      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 20:56:39 by malkaadi          #+#    #+#             */
-/*   Updated: 2026/12/16 22:35:08 by malkaadi         ###   ########.fr       */
+/*   Created: 2026/12/16 22:30:31 by malkaadi          #+#    #+#             */
+/*   Updated: 2026/12/18 15:34:55 by malkaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_strjoin(char const *s1, char const *s2)
+unsigned int	ft_lstsize(t_list *lst)
 {
-	size_t	str1_len;
-	size_t	str2_len;
-	size_t	i;
-	char	*str;
+	unsigned int	i;
 
-	if (!s1)
-		s1 = "";
-	if (!s2)
-		s2 = "";
 	i = 0;
-	str1_len = (size_t)ft_strlen(s1);
-	str2_len = (size_t)ft_strlen(s2);
-	str = ft_calloc(str1_len + str2_len + 1, 1);
-	while (i < str1_len)
+	while (lst)
 	{
-		str[i] = s1[i];
+		lst = lst->next;
 		i++;
 	}
-	while (i < str2_len + str1_len)
-	{
-		str[i] = s2[i - str1_len];
-		i++;
-	}
-	str[i] = '\0';
-	return (str);
+	return (i);
 }

@@ -26,7 +26,7 @@ static void	*free_strings(char **strings, int allocated)
 	return (NULL);
 }
 
-char	**create_strings_array(const char *s, char c)
+static char	**create_strings_array(const char *s, char c)
 {
 	int		i;
 	int		word_count;
@@ -46,7 +46,7 @@ char	**create_strings_array(const char *s, char c)
 	return (strings);
 }
 
-void	create_substrings(const char *s, char c, char **strings, int *count_arr)
+static void	create_substr(const char *s, char c, char **strings, int *count_arr)
 {
 	int	digit_count;
 
@@ -59,7 +59,7 @@ void	create_substrings(const char *s, char c, char **strings, int *count_arr)
 	strings[count_arr[1]] = (char *)malloc(digit_count * sizeof(char) + 1);
 }
 
-void	f_sub(const char *s, char c, char **strings, int **count_arr)
+static void	f_sub(const char *s, char c, char **strings, int **count_arr)
 {
 	while (s[*count_arr[0]] != c && s[*count_arr[0]] != '\0')
 	{
@@ -89,7 +89,7 @@ char	**ft_split(const char *s, char c)
 	{
 		if (s[counts[0]] != c && (counts[0] == 0 || s[counts[0] - 1] == c))
 		{
-			create_substrings(s, c, strings, (int []){counts[0], counts[1]});
+			create_substr(s, c, strings, (int []){counts[0], counts[1]});
 			if (!strings[counts[1]])
 				return (free_strings(strings, counts[1]));
 			f_sub(s, c, strings, (int *[]){&counts[0], &counts[1], &counts[2]});

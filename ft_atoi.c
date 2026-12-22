@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-void	atoi_res(const char *nptr, int *sign, int *signd, int *result)
+static void	atoi_res(const char *nptr, int *sign, int *signd, int *result)
 {
 	int	i;
 

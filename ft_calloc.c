@@ -1,27 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memset.c                                        :+:      :+:    :+:   */
+/*   ft_calloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: malkaadi <malkaadi@student.42berlin.d      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 21:57:49 by malkaadi          #+#    #+#             */
-/*   Updated: 2026/12/16 22:48:46 by malkaadi         ###   ########.fr       */
+/*   Created: 2026/12/16 21:13:22 by malkaadi          #+#    #+#             */
+/*   Updated: 2026/12/18 15:05:27 by malkaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "libft.h"
 
-void	*ft_memset(void *b, int c, size_t len)
+void	*ft_calloc(size_t nitems, size_t size)
 {
-	unsigned int	i;
-	unsigned char	*ptr;
+	void	*arr;
 
-	i = 0;
-	ptr = (unsigned char *)b;
-	while (i < len && b)
-	{
-		ptr[i] = (char)c;
-		i++;
-	}
-	return (b);
+	arr = malloc(nitems * size);
+	if (!arr)
+		return (NULL);
+	ft_bzero(arr, nitems * size);
+	return (arr);
 }

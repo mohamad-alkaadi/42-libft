@@ -6,16 +6,13 @@
 /*   By: malkaadi <malkaadi@student.42berlin.d      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:59:46 by malkaadi          #+#    #+#             */
-/*   Updated: 2026/12/16 21:45:25 by malkaadi         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:34:14 by malkaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	*ft_memcpy(void *dest, const void *src, size_t n);
-void	*ft_calloc(size_t nitems, size_t size);
-
-void	fill_lookup(unsigned char *table, char const *set)
+static void	fill_lookup(unsigned char *table, char const *set)
 {
 	size_t			i;
 	unsigned char	ascii_code;
@@ -35,7 +32,7 @@ void	fill_lookup(unsigned char *table, char const *set)
 	}
 }
 
-int	get_start(char const *s1, unsigned char *lookup_table)
+static int	get_start(char const *s1, unsigned char *lookup_table)
 {
 	unsigned char	ascii_code;
 	size_t			start;
@@ -52,7 +49,7 @@ int	get_start(char const *s1, unsigned char *lookup_table)
 	return (start);
 }
 
-int	get_end(char const *s1, unsigned char *lookup_table, size_t start)
+static int	get_end(char const *s1, unsigned char *lookup_table, size_t start)
 {
 	unsigned char	ascii_code;
 	size_t			end;
@@ -84,6 +81,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 	start = get_start(s1, lookup_table);
 	end = get_end(s1, lookup_table, start);
 	str = ft_calloc(end - start + 1, 1);
+	if (!str)
+		return (NULL);
 	if (end > start)
 		ft_memcpy(str, s1 + start, end - start);
 	str[end - start] = '\0';
