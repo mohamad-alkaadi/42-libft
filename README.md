@@ -65,5 +65,10 @@ The code follows the 42 Norm and it can be checked with norminette.
 - Peer-learning
 - libft_testsuite_shur tester
 - The 42 Norm and the Libft subject.
-- AI use: the subject wants this inside the Resources section. Yours is a separate section, so make it a sub-heading (###) of Resources.
 
+### Use of AI
+
+I used Gemini as a personal tutor for some parts of this project:
+
+- Explaining concepts, such as memory structures, pointers, linked lists.
+- A study document with questions I had along the way.
