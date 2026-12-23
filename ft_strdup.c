@@ -12,21 +12,21 @@
 
 #include "libft.h"
 
-char	*ft_strdup(const char *string)
+char	*ft_strdup(const char *s)
 {
 	char	*str;
 	int		i;
 
 	i = 0;
-	while (string[i] != '\0')
+	while (s[i] != '\0')
 		i++;
 	str = malloc(i + 1);
 	if (!str)
 		return (NULL);
 	i = 0;
-	while (string[i] != '\0')
+	while (s[i] != '\0')
 	{
-		str[i] = string[i];
+		str[i] = s[i];
 		i++;
 	}
 	str[i] = '\0';

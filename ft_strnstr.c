@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-char	*ft_strnstr(const char *s1, const char *s2, size_t n)
+char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
 	size_t			i;
 	size_t			j;
@@ -20,15 +20,15 @@ char	*ft_strnstr(const char *s1, const char *s2, size_t n)
 	unsigned char	*needle;
 
 	i = 0;
-	haystack = (unsigned char *)s1;
-	needle = (unsigned char *)s2;
+	haystack = (unsigned char *)big;
+	needle = (unsigned char *)little;
 	if (needle[0] == '\0')
 		return ((char *)haystack);
-	while (i < n && haystack[i])
+	while (i < len && haystack[i])
 	{
 		j = 0;
 		while ((haystack[i] == needle[j]) && (needle[j] != '\0')
-			&& (haystack[i] != '\0') && (i < n))
+			&& (haystack[i] != '\0') && (i < len))
 		{
 			i++;
 			j++;
