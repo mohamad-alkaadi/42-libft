@@ -16,6 +16,8 @@ void	*ft_calloc(size_t nitems, size_t size)
 {
 	void	*arr;
 
+	if (nitems != 0 && (SIZE_MAX / nitems) < size)
+		return (NULL);
 	arr = malloc(nitems * size);
 	if (!arr)
 		return (NULL);

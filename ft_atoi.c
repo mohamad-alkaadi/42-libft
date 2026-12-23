@@ -10,39 +10,27 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-static void	atoi_res(const char *nptr, int *sign, int *signd, int *result)
-{
-	int	i;
-
-	i = 0;
-	while (nptr[i] == ' ' || (nptr[i] >= '\t' && nptr[i] <= '\r'))
-		i++;
-	while (nptr[i] != '\0')
-	{
-		if ((nptr[i] == '+' || nptr[i] == '-') && (*signd) == 0)
-		{
-			(*signd) = 1;
-			if (nptr[i] == '-')
-				(*sign) = -1;
-			i++;
-			continue ;
-		}
-		else if (!(nptr[i] >= '0' && nptr[i] <= '9'))
-			break ;
-		(*result) = (*result) * 10 + (nptr[i] - '0');
-		i++;
-	}
-}
-
 int	ft_atoi(const char *nptr)
 {
+	int	i;
 	int	sign;
 	int	result;
-	int	signd;
 
-	result = 0;
+	i = 0;
 	sign = 1;
-	signd = 0;
-	atoi_res(nptr, &sign, &signd, &result);
+	result = 0;
+	while (nptr[i] == ' ' || (nptr[i] >= '\t' && nptr[i] <= '\r'))
+		i++;
+	if (nptr[i] == '+' || nptr[i] == '-')
+	{
+		if (nptr[i] == '-')
+			sign = -1;
+		i++;
+	}
+	while (nptr[i] >= '0' && nptr[i] <= '9')
+	{
+		result = result * 10 + (nptr[i] - '0');
+		i++;
+	}
 	return (result * sign);
 }
