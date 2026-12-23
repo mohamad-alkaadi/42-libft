@@ -10,13 +10,13 @@ The library consists of three parts.
 
 1. PART ONE
 
-string, stdlib and ctype functions: Standard C functions with same behavior as original functions, as decribed by the man pages.
+string, stdlib and ctype functions: Standard C functions with same behavior as original functions, as described by the man pages.
 
 ```
 functions: {
 		ft_isalpha, ft_isdigit, ft_isalnum, ft_isascii, ft_isprint
 		ft_strlen, ft_memset, ft_bzero, ft_memcpy, ft_memmove, ft_strlcpy
-		ft_strlcat, ft_toupper, ft_tolower, ft_strchr, ft_strrchr,
+		ft_strlcat, ft_toupper, ft_tolower, ft_strchr, ft_strrchr, ft_memcmp,
 		ft_strncmp, ft_memchr, ft_strnstr, ft_atoi, ft_calloc, ft_strdup
 		}
 ```
@@ -65,11 +65,5 @@ The code follows the 42 Norm and it can be checked with norminette.
 - Peer-learning
 - libft_testsuite_shur tester
 - The 42 Norm and the Libft subject.
-
-## USE OF AI
-
-I used Gemini as a personal tutor for some parts of this project. It was used for the following tasks:
-
-- Explaining concepts, such as memory structures, pointers, linked lists.
-- A study document with questions I had along the way.
+- AI use: the subject wants this inside the Resources section. Yours is a separate section, so make it a sub-heading (###) of Resources.
 
